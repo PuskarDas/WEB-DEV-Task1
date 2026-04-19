@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Internship | Level 1 Task 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="level1_task2.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Cognifyz Internship</p>
+        <h1>Level 1 Task 2, built like a polished front-end demo.</h1>
+        <p class="hero-text">
+          This page completes the required JavaScript tasks with a cleaner UI,
+          responsive layout, and readable code split across separate files.
+        </p>
+        <div class="hero-meta">
+          <span>Color-changing button</span>
+          <span>Time-based greeting alert</span>
+          <span>Addition calculator</span>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <p class="panel-label">Task Summary</p>
+        <ul class="task-list">
+          <li>Change a button color when it is clicked</li>
+          <li>Show a greeting alert based on the current time</li>
+          <li>Add two numbers and display the result</li>
+        </ul>
+      </aside>
+    </header>
+
+    <main class="task-grid">
+      <section class="task-card task-card--accent" id="buttonLab">
+        <div class="card-head">
+          <p class="card-kicker">Interaction 01</p>
+          <h2>Color-Changing Button</h2>
+        </div>
+        <p class="card-copy">
+          Click the button to rotate through a curated set of accent colors.
+          The interface updates instantly so the interaction feels deliberate,
+          not random.
+        </p>
+
+        <button class="color-button" id="colorButton" type="button">
+          Change My Color
+        </button>
+
+        <div class="status-row">
+          <span class="status-label">Current palette</span>
+          <strong id="colorStatus">Solar Coral</strong>
+        </div>
+      </section>
+
+      <section class="task-card">
+        <div class="card-head">
+          <p class="card-kicker">Interaction 02</p>
+          <h2>Time-Based Greeting</h2>
+        </div>
+        <p class="card-copy">
+          This section reads the local time and prepares a contextual greeting.
+          Clicking the button shows the required JavaScript alert.
+        </p>
+
+        <div class="time-panel">
+          <p class="time-label">Current time</p>
+          <strong id="timeDisplay">Loading time...</strong>
+          <span id="greetingPreview">Preparing greeting...</span>
+        </div>
+
+        <button class="secondary-button" id="greetButton" type="button">
+          Show Greeting Alert
+        </button>
+      </section>
+
+      <section class="task-card task-card--wide">
+        <div class="card-head">
+          <p class="card-kicker">Interaction 03</p>
+          <h2>Addition Calculator</h2>
+        </div>
+        <p class="card-copy">
+          Enter any two numbers below and calculate their sum. The result is
+          displayed on the page with simple input validation.
+        </p>
+
+        <form class="calculator" id="calculatorForm">
+          <label class="field">
+            <span>First number</span>
+            <input
+              id="firstNumber"
+              name="firstNumber"
+              type="number"
+              step="any"
+              inputmode="decimal"
+              placeholder="Enter the first value"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Second number</span>
+            <input
+              id="secondNumber"
+              name="secondNumber"
+              type="number"
+              step="any"
+              inputmode="decimal"
+              placeholder="Enter the second value"
+              required
+            />
+          </label>
+
+          <button class="primary-button" type="submit">Calculate Sum</button>
+        </form>
+
+        <div class="result-panel" aria-live="polite">
+          <p class="result-label">Result</p>
+          <strong id="resultValue">Waiting for input</strong>
+          <span id="resultDetail">Your answer will appear here.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="level1_task2.js"></script>
+</body>
+</html>

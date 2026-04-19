@@ -1,0 +1,345 @@
+:root {
+  --bg: #f4efe7;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: #ffffff;
+  --ink: #18222f;
+  --muted: #5f6b78;
+  --line: rgba(24, 34, 47, 0.1);
+  --shadow: 0 24px 70px rgba(24, 34, 47, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --accent: #ef6c4d;
+  --accent-soft: rgba(239, 108, 77, 0.18);
+  --button-color: #ef6c4d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 199, 130, 0.42), transparent 28%),
+    radial-gradient(circle at right center, rgba(74, 145, 226, 0.18), transparent 30%),
+    linear-gradient(160deg, #f7f1e8 0%, #f3ece3 46%, #efe7dc 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1160px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-copy,
+.hero-panel,
+.task-card {
+  backdrop-filter: blur(16px);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: 3rem;
+}
+
+.eyebrow,
+.panel-label,
+.card-kicker,
+.result-label,
+.status-label,
+.time-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.hero h1,
+.task-card h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.hero h1 {
+  max-width: 11ch;
+  font-size: clamp(2.8rem, 6vw, 4.9rem);
+  line-height: 0.96;
+  margin-top: 0.9rem;
+}
+
+.hero-text {
+  max-width: 60ch;
+  margin: 1.3rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.hero-meta span {
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(24, 34, 47, 0.08);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.hero-panel {
+  padding: 2rem;
+  align-self: stretch;
+  background:
+    linear-gradient(180deg, rgba(24, 34, 47, 0.96), rgba(24, 34, 47, 0.84)),
+    var(--surface-strong);
+  color: #f8fbff;
+}
+
+.hero-panel .panel-label {
+  color: rgba(248, 251, 255, 0.72);
+}
+
+.task-list {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  line-height: 1.9;
+  color: rgba(248, 251, 255, 0.92);
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.task-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.task-card::before {
+  content: "";
+  position: absolute;
+  inset: auto -60px -90px auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 68%);
+  pointer-events: none;
+}
+
+.task-card--accent {
+  --accent-soft: rgba(239, 108, 77, 0.22);
+}
+
+.task-card--wide {
+  grid-column: 1 / -1;
+}
+
+.card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.task-card h2 {
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+}
+
+.card-copy {
+  margin: 1rem 0 1.6rem;
+  max-width: 58ch;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.color-button,
+.primary-button,
+.secondary-button {
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.color-button:hover,
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-2px);
+}
+
+.color-button {
+  min-width: 220px;
+  padding: 1rem 1.3rem;
+  background: var(--button-color);
+  color: #ffffff;
+  box-shadow: 0 16px 30px var(--accent-soft);
+}
+
+.status-row,
+.time-panel,
+.result-panel {
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.3rem;
+  padding: 1rem 1.1rem;
+}
+
+.status-row strong,
+.time-panel strong,
+.result-panel strong {
+  font-size: 1.15rem;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.time-panel {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.time-panel span,
+.result-panel span {
+  color: var(--muted);
+}
+
+.secondary-button,
+.primary-button {
+  padding: 0.95rem 1.25rem;
+}
+
+.secondary-button {
+  background: #18222f;
+  color: #ffffff;
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.field span {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  padding: 1rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(239, 108, 77, 0.14);
+}
+
+.primary-button {
+  height: fit-content;
+  align-self: end;
+  background: linear-gradient(135deg, #18222f, #2f4968);
+  color: #ffffff;
+}
+
+.result-panel {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  padding: 1.2rem;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .task-grid,
+  .calculator {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy,
+  .hero-panel,
+  .task-card {
+    padding: 1.5rem;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-shell {
+    width: min(100% - 1rem, 100%);
+    padding-top: 0.75rem;
+  }
+
+  .status-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .color-button,
+  .secondary-button,
+  .primary-button {
+    width: 100%;
+  }
+}
